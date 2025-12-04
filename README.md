@@ -1,44 +1,77 @@
-Nxt Trendz Application
-Nxt Trendz is a modern e-commerce application built with React. It provides a seamless shopping experience for users, allowing them to browse products, add items to their cart, and manage their orders.
+🌟 NexCart — Modern E-Commerce Web App
 
-Live Demo 🚀
-You can access the live application here: [arunnxttrendz.ccbp.tech/login](https://arunnxttrendz.ccbp.tech/login)
+👉 Live Demo: https://nexcart-arun22.vercel.app/
 
-## 🎥 Workflow Video
+A clean, responsive, and real-world e-commerce application with authentication, product management, and cart system, powered by React + Supabase and deployed on Vercel.
 
-You can watch a video of the application in action : https://drive.google.com/drive/folders/1N8-RP8DZsWto4R4gsIlXSWzOKOgBER6T?usp=sharing.
+✨ Features
+🔐 Authentication
 
-Login Credentials:
+User Registration
 
-Username: rahul
+User Login
 
-Password: rahul@2021
+Supabase Auth Integration
 
-Features ✨
-User Authentication: Secure login system for users.
+Input validation + error messages
 
-Product Listings: Browse a wide variety of products with sorting and filtering options.
+🛒 Shopping Features
 
-Product Details: View detailed information for each product.
+Browse Products
 
-Shopping Cart: Add products to the cart and manage quantities.
+Add to Cart
 
-Empty Cart View: A user-friendly message when the cart is empty.
+Update Quantity
 
-Prime Deals: Exclusive deals for prime members.
+Remove Items
 
-Protected Routes: Certain routes are protected and require authentication.
+Cart Total Calculation
 
-Technologies Used 💻
-React: A JavaScript library for building user interfaces.
+🎨 UI & UX
 
-React Router: For handling client-side routing.
+Fully Responsive Design
 
-React Icons: A library for including popular icons in your React projects.
+Clean and Modern Layout
 
-React Loader Spinner: A library for creating loading spinners.
+Smooth Navigation
 
-JS Cookie: A simple, lightweight JavaScript API for handling cookies.
+Designed for real-world e-commerce workflows
 
-CSS: For styling the application.
+☁️ Deployment
 
+Hosted on Vercel
+
+Fast global CDN
+
+Fully optimized build
+
+📸 Screenshots
+🏠 Home Page
+
+🔐 Login Page
+
+📝 Register Page
+
+🛍️ Products Page
+
+🛒 Cart Page
+
+🧰 Tech Stack
+Technology	Description
+React.js	Component-based frontend UI
+React Router	Navigation and routing
+Supabase	Backend authentication
+JavaScript (ES6+)	Core logic
+CSS	Styling
+Vercel	Deployment & hosting
+
+
+🌱 Future Enhancements
+
+✔ Payment Integration
+✔ Wishlist Feature
+✔ User Profile
+✔ Order History
+✔ Search & Filters
+✔ Admin Panel
+✔ Dark Mode

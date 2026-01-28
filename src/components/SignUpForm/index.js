@@ -8,7 +8,7 @@ class SignUpForm extends Component {
     email: '',
     password: '',
     username: '',
-    isPrime: false,
+    isPrime: false, // Defaulting to false, feature hidden
     errorMsg: '',
     isSigningUp: false,
   }
@@ -19,7 +19,7 @@ class SignUpForm extends Component {
 
   onChangePassword = event => this.setState({password: event.target.value})
 
-  onChangePrime = event => this.setState({isPrime: event.target.checked})
+  // onChangePrime removed
 
   onSubmitForm = async event => {
     event.preventDefault()
@@ -33,11 +33,15 @@ class SignUpForm extends Component {
         password,
       })
 
-      if (authError) throw authError
+      if (authError) {
+        console.error('Auth Error:', authError)
+        throw authError
+      }
 
       // 2. Create User Entry in Database 'users' table
       if (authData.user) {
-        const {error: dbError} = await supabase.from('users').insert([
+        // We use upsert to prevent errors if the user already exists partially
+        const {error: dbError} = await supabase.from('users').upsert([
           {
             id: authData.user.id, // Connects to Auth
             username,
@@ -47,7 +51,21 @@ class SignUpForm extends Component {
           },
         ])
 
-        if (dbError) throw dbError
+        if (dbError) {
+          console.error('Database Error:', dbError)
+          // If the table doesn't exist, this error will happen.
+          // We don't block the user from logging in, but we warn them.
+          if (dbError.code === '42P01') {
+            // eslint-disable-next-line no-alert
+            alert(
+              "Configuration Error: The 'users' table does not exist in Supabase. Please run the SUPABASE_SETUP.sql script.",
+            )
+          } else {
+            console.warn(
+              'Could not create user profile. Ensure RLS policies vary.',
+            )
+          }
+        }
       }
 
       // eslint-disable-next-line no-alert
@@ -55,19 +73,21 @@ class SignUpForm extends Component {
       const {history} = this.props
       history.replace('/login')
     } catch (error) {
-      this.setState({errorMsg: error.message, isSigningUp: false})
+      console.error('Signup Error:', error)
+      let displayMsg = error.message
+      if (error.message === 'Failed to fetch') {
+        displayMsg =
+          'Network Error: Could not connect to Supabase. Check your internet connection or project status.'
+      } else if (error.message.includes('rate limit')) {
+        displayMsg =
+          'Too many sign-up attempts. Please use a different email address or disable "Confirm Email" in Supabase.'
+      }
+      this.setState({errorMsg: displayMsg, isSigningUp: false})
     }
   }
 
   render() {
-    const {
-      username,
-      email,
-      password,
-      isPrime,
-      errorMsg,
-      isSigningUp,
-    } = this.state
+    const {username, email, password, errorMsg, isSigningUp} = this.state
 
     return (
       <div className="login-form-container">
@@ -132,34 +152,7 @@ class SignUpForm extends Component {
             />
           </div>
 
-          <div
-            className="input-container"
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: '15px',
-            }}
-          >
-            <input
-              type="checkbox"
-              id="prime-checkbox"
-              checked={isPrime}
-              onChange={this.onChangePrime}
-              style={{width: '18px', height: '18px', cursor: 'pointer'}}
-            />
-            <label
-              htmlFor="prime-checkbox"
-              className="input-label"
-              style={{
-                marginBottom: 0,
-                marginLeft: '10px',
-                cursor: 'pointer',
-                color: '#0b69ff',
-              }}
-            >
-              Join as Prime Member?
-            </label>
-          </div>
+          {/* Prime Checkbox Removed as requested */}
 
           <button type="submit" className="login-button" disabled={isSigningUp}>
             {isSigningUp ? 'Registering...' : 'Register'}

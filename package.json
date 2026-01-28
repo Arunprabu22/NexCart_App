@@ -2,10 +2,9 @@
   "name": "app-name",
   "private": true,
   "version": "1.0.0",
- "engines": {
-  "node": "24.x"
-}
-,
+  "engines": {
+    "node": "18.x"
+  },
   "dependencies": {
     "@supabase/supabase-js": "2.78.0",
     "@testing-library/jest-dom": "5.11.9",
@@ -71,3 +70,4 @@
     ]
   }
 }
+

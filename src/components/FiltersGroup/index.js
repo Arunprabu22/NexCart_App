@@ -1,8 +1,10 @@
 import {Component} from 'react'
-import {BsSearch} from 'react-icons/bs'
+import {BsSearch, BsFillMicFill} from 'react-icons/bs'
 import './index.css'
 
 class FiltersGroup extends Component {
+  state = {isListening: false}
+
   onEnterSearchInput = event => {
     const {enterSearchInput} = this.props
     if (event.key === 'Enter') {
@@ -17,19 +19,95 @@ class FiltersGroup extends Component {
 
   renderSearchInput = () => {
     const {searchInput} = this.props
+    const {isListening} = this.state
     return (
       <div className="search-input-container">
         <input
           value={searchInput}
           type="search"
           className="search-input"
-          placeholder="Search"
+          placeholder="Search by Voice..."
           onChange={this.onChangeSearchInput}
           onKeyDown={this.onEnterSearchInput}
         />
-        <BsSearch className="search-icon" />
+        <div className="search-icons-group">
+          <BsFillMicFill
+            className={`search-icon mic-icon ${isListening ? 'listening' : ''}`}
+            onClick={this.startVoiceSearch}
+            title="Search by Voice"
+          />
+          <BsSearch className="search-icon" />
+        </div>
       </div>
     )
+  }
+
+  startVoiceSearch = () => {
+    // Check browser support
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition
+
+    if (!SpeechRecognition) {
+      // eslint-disable-next-line no-alert
+      alert('Voice search is not supported in this browser. Please use Chrome.')
+      return
+    }
+
+    const recognition = new SpeechRecognition()
+    recognition.lang = 'en-US'
+    recognition.interimResults = false
+    recognition.maxAlternatives = 1
+
+    recognition.onstart = () => {
+      this.setState({isListening: true})
+    }
+
+    recognition.onresult = event => {
+      let {transcript} = event.results[0][0]
+      const {changeSearchInput, enterSearchInput} = this.props
+
+      // CLEANUP LOGIC:
+      // 1. Remove trailing punctuation (dot, comma)
+      transcript = transcript.replace(/[.,!?;]+$/, '').trim()
+
+      // 2. Simple heuristic for singularization (e.g. "Watches" -> "Watch") for broader matching
+      // If the user said a plural word, we want to try searching for the singular root too if logic permitted,
+      // but typically search engines handle substrings.
+      // The user specifically asked: "if speak takes watches. then it contain watch substring n product names should display"
+      // Our API does substring matching on the title. "Watch" matches "Smart Watch". "Watches" might not.
+      // So let's naïvely strip trailing 'es' or 's' if it seems like a plural, OR just rely on the fact that
+      // the user wants the transcript to be "Watch" even if they said "Watches".
+
+      // Let's implement a cleaner:
+      if (transcript.toLowerCase().endsWith('es')) {
+        transcript = transcript.slice(0, -2)
+      } else if (
+        transcript.toLowerCase().endsWith('s') &&
+        !transcript.toLowerCase().endsWith('ss')
+      ) {
+        transcript = transcript.slice(0, -1)
+      }
+
+      console.log('Processed Voice Input:', transcript)
+
+      // Update text
+      changeSearchInput(transcript)
+      // Auto-trigger search after a short delay to let state update
+      setTimeout(() => {
+        enterSearchInput()
+      }, 500)
+    }
+
+    recognition.onend = () => {
+      this.setState({isListening: false})
+    }
+
+    recognition.onerror = event => {
+      console.error('Speech recognition error', event.error)
+      this.setState({isListening: false})
+    }
+
+    recognition.start()
   }
 
   renderRatingsFiltersList = () => {

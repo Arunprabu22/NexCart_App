@@ -1,8 +1,8 @@
 import Cookies from 'js-cookie'
 import {Redirect, Link} from 'react-router-dom'
+import {FaShippingFast, FaCheckCircle, FaCrown} from 'react-icons/fa'
 
 import Header from '../Header'
-
 import './index.css'
 
 const Home = () => {
@@ -15,31 +15,94 @@ const Home = () => {
     <>
       <Header />
       <div className="home-container">
-        <div className="home-content">
-          <h1 className="home-heading">Clothes That Get YOU Noticed</h1>
-          <img
-            src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-home-img.png"
-            alt="clothes that get you noticed"
-            className="home-mobile-img"
-          />
-          <p className="home-description">
-            Fashion is part of the daily air and it does not quite help that it
-            changes all the time. Clothes have always been a marker of the era
-            and we are in a revolution. Your fashion makes you been seen and
-            heard that way you are. So, celebrate the seasons new and exciting
-            fashion in your own way.
-          </p>
-          <Link to="/products">
-            <button type="button" className="shop-now-button">
-              Shop Now
-            </button>
-          </Link>
+        {/* Hero Section */}
+        <div className="hero-section">
+          <div className="hero-content">
+            <div className="hero-text-content">
+              <span
+                style={{
+                  color: 'var(--primary)',
+                  fontWeight: 600,
+                  letterSpacing: '1px',
+                  marginBottom: '10px',
+                  display: 'block',
+                }}
+              >
+                THE FUTURE OF SHOPPING
+              </span>
+              <h1 className="hero-heading">
+                Experience the New Era of{' '}
+                <span className="text-gradient">Commerce</span>
+              </h1>
+              <p className="hero-description">
+                Discover a world of premium products, exclusive prime deals, and
+                lightning-fast delivery. Join NexCart today and elevate your
+                lifestyle.
+              </p>
+              <div className="hero-buttons">
+                <Link to="/products">
+                  <button type="button" className="shop-now-button">
+                    Start Shopping
+                  </button>
+                </Link>
+                <Link to="/smart-bundle">
+                  <button type="button" className="prime-button">
+                    <FaCrown style={{marginRight: '8px'}} />
+                    Join Prime
+                  </button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="hero-image-wrapper">
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-home-img.png"
+                alt="clothes that get you noticed"
+                className="home-desktop-img"
+              />
+              <img
+                src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-home-img.png"
+                alt="clothes that get you noticed"
+                className="home-mobile-img"
+              />
+            </div>
+          </div>
         </div>
-        <img
-          src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-home-img.png"
-          alt="clothes that get you noticed"
-          className="home-desktop-img"
-        />
+
+        {/* Features Section */}
+        <div className="features-section">
+          <div className="feature-card">
+            <div className="feature-icon">
+              <FaShippingFast />
+            </div>
+            <h3>Fast Delivery</h3>
+            <p style={{color: 'var(--text-secondary)'}}>
+              Get your products delivered within 24 hours with our hyper-local
+              network.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">
+              <FaCheckCircle />
+            </div>
+            <h3>Quality Assured</h3>
+            <p style={{color: 'var(--text-secondary)'}}>
+              Every product is verified for quality and authenticity before
+              shipping.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon">
+              <FaCrown />
+            </div>
+            <h3>Prime Exclusion</h3>
+            <p style={{color: 'var(--text-secondary)'}}>
+              Members get special discounts, early access, and free shipping.
+            </p>
+          </div>
+        </div>
       </div>
     </>
   )

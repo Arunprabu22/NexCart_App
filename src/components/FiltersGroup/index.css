@@ -181,3 +181,41 @@
   background-color: #0967d2;
   color: white;
 }
+/* Voice Search */
+.search-icons-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mic-icon {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mic-icon:hover {
+    color: #0b69ff;
+    transform: scale(1.1);
+}
+
+.mic-icon.listening {
+    color: #ef4444; /* Red color to indicate recording */
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+	}
+
+	70% {
+		transform: scale(1.1);
+		box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+	}
+
+	100% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+	}
+}

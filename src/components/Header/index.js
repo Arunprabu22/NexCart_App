@@ -40,19 +40,10 @@ const Header = props => {
         return (
           <nav className="nav-header">
             <div className="nav-content">
+              {/* Mobile View */}
               <div className="nav-bar-mobile-logo-container">
                 <Link to="/" style={{textDecoration: 'none'}}>
-                  <h1
-                    style={{
-                      color: '#0b69ff',
-                      fontFamily: 'Roboto',
-                      fontWeight: 'bold',
-                      fontSize: '24px',
-                      margin: 0,
-                    }}
-                  >
-                    NexCart
-                  </h1>
+                  <h1 className="nav-logo-heading">NexCart</h1>
                 </Link>
                 <button type="button" className="nav-mobile-btn">
                   <img
@@ -64,19 +55,10 @@ const Header = props => {
                 </button>
               </div>
 
+              {/* Desktop View */}
               <div className="nav-bar-large-container">
                 <Link to="/" style={{textDecoration: 'none'}}>
-                  <h1
-                    style={{
-                      color: '#0b69ff',
-                      fontFamily: 'Roboto',
-                      fontWeight: 'bold',
-                      fontSize: '24px',
-                      margin: 0,
-                    }}
-                  >
-                    NexCart
-                  </h1>
+                  <h1 className="nav-logo-heading">NexCart</h1>
                 </Link>
                 <ul className="nav-menu">
                   <li className="nav-menu-item">
@@ -90,7 +72,7 @@ const Header = props => {
                     </Link>
                   </li>
 
-                  {/* --- NEW: BUDGET INPUT --- */}
+                  {/* Budget Input */}
                   <li
                     className="nav-menu-item"
                     style={{display: 'flex', alignItems: 'center'}}
@@ -99,21 +81,20 @@ const Header = props => {
                       style={{
                         marginRight: '8px',
                         fontSize: '14px',
-                        fontWeight: 'bold',
-                        color: '#475569',
+                        fontWeight: '600',
+                        color: 'var(--text-secondary)',
                       }}
                     >
                       Max Budget:
                     </span>
                     <input
                       type="number"
-                      placeholder="Set Limit"
+                      placeholder="No Limit"
                       className="budget-setter-input"
                       value={budgetLimit > 0 ? budgetLimit : ''}
                       onChange={onChangeBudget}
                     />
                   </li>
-                  {/* ------------------------- */}
 
                   <li className="nav-menu-item">
                     <Link to="/cart" className="nav-link">
@@ -131,7 +112,8 @@ const Header = props => {
                 </button>
               </div>
             </div>
-            {/* Mobile Nav (Simplified) */}
+
+            {/* Mobile Bottom Nav */}
             <div className="nav-menu-mobile">
               <ul className="nav-menu-list-mobile">
                 <li className="nav-menu-item-mobile">
